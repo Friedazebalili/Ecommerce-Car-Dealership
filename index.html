@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veloce Motors | Elite Automotive Marketplace</title>
+    <title>AURA Motors | Premium Automotive Marketplace</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -11,16 +11,9 @@
             theme: {
                 extend: {
                     colors: {
-                        brand: {
-                            dark: '#050810',
-                            card: '#0D1322',
-                            accent: '#0066FF',
-                            accentHover: '#0052CC',
+                        slate: {
+                            950: '#0B0F17'
                         }
-                    },
-                    boxShadow: {
-                        'neon': '0 0 20px rgba(0, 102, 255, 0.15)',
-                        'neon-strong': '0 0 30px rgba(0, 102, 255, 0.4)',
                     }
                 }
             }
@@ -29,508 +22,616 @@
     <style>
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .glass-panel {
-            background: rgba(13, 19, 34, 0.6);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
     </style>
 </head>
-<body class="bg-[#050810] text-gray-100 font-sans antialiased overflow-x-hidden">
+<body class="bg-gray-50 text-slate-900 font-sans antialiased selection:bg-slate-900 selection:text-white">
 
-    <!-- Global Top Bar -->
-    <div class="bg-[#0D1322] border-b border-gray-800/50 text-gray-400 py-1.5 text-[10px] md:text-xs font-semibold tracking-wider">
-        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center">
-            <div class="flex gap-4">
-                <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3 h-3 text-[#0066FF]"></i> Global Deliveries Available</span>
-                <span class="hidden sm:flex items-center gap-1.5"><i data-lucide="phone" class="w-3 h-3 text-[#0066FF]"></i> +1 (800) 555-VELOCE</span>
-            </div>
-            <div class="flex gap-4">
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white transition">Client Portal</a>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white transition">Finance Calculator</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Sticky Navigation Header -->
-    <header class="bg-[#050810]/80 border-b border-gray-800/80 sticky top-0 z-50 backdrop-blur-xl transition-all duration-300">
+    <!-- Sticky Header -->
+    <header class="bg-white/80 border-b border-gray-200/80 sticky top-0 z-50 backdrop-blur-md transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between gap-4">
-            
-            <!-- Left: Logo & Mobile Toggle -->
-            <div class="flex items-center gap-4">
-                <button id="menu-open" class="lg:hidden p-1 text-gray-400 hover:text-[#0066FF] focus:outline-none">
-                    <i data-lucide="menu" class="w-6 h-6"></i>
-                </button>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="flex items-center gap-2 group">
-                    <div class="bg-gradient-to-br from-[#0066FF] to-blue-800 p-2 rounded-lg shadow-neon group-hover:shadow-neon-strong transition">
-                        <i data-lucide="gauge" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <span class="text-xl font-black tracking-tight uppercase text-white">Veloce<span class="text-[#0066FF]">Motors</span></span>
-                </a>
-            </div>
+            <!-- Logo -->
+            <button onclick="router.home()" class="flex items-center gap-2.5 focus:outline-none group">
+                <div class="bg-slate-900 p-2 rounded-lg text-white group-hover:bg-slate-800 transition">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <span class="text-lg font-black tracking-widest uppercase text-slate-900">AURA<span class="text-gray-400 font-light">MOTORS</span></span>
+            </button>
 
-            <!-- Center: Desktop Navigation -->
-            <nav class="hidden lg:flex items-center gap-8 text-[11px] font-bold uppercase tracking-widest text-gray-400">
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white py-2 transition">Inventory</a>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white py-2 transition">Build & Price</a>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white py-2 transition">Trade-In</a>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white py-2 transition">Services</a>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white py-2 transition">About Us</a>
+            <!-- Navigation Links (Simulated State Navigation) -->
+            <nav class="hidden md:flex items-center gap-8 text-xs font-bold uppercase tracking-widest text-slate-500">
+                <button onclick="router.home(); filterCategory('all')" class="hover:text-slate-900 transition">All Fleet</button>
+                <button onclick="router.home(); filterCategory('Luxury')" class="hover:text-slate-900 transition">Luxury</button>
+                <button onclick="router.home(); filterCategory('Sports')" class="hover:text-slate-900 transition">Performance</button>
+                <button onclick="router.home(); filterCategory('Everyday')" class="hover:text-slate-900 transition">Everyday Drivers</button>
             </nav>
 
-            <!-- Right: Secondary Utilities -->
+            <!-- Counter UI -->
             <div class="flex items-center gap-4">
-                <div class="hidden md:flex items-center gap-2">
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-white hover:border-[#0066FF]/50 transition">
-                        <i data-lucide="search" class="w-4 h-4"></i>
-                    </a>
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-gray-400 hover:text-white hover:border-[#0066FF]/50 transition relative">
-                        <i data-lucide="bookmark" class="w-4 h-4"></i>
-                        <span class="absolute -top-1 -right-1 bg-[#0066FF] text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">2</span>
-                    </a>
-                </div>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hidden sm:flex items-center gap-2 bg-white text-[#050810] px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider hover:bg-gray-200 transition">
-                    <i data-lucide="user" class="w-4 h-4"></i> Sign In
-                </a>
+                <button onclick="alert('Inquiry list initialized. Select a vehicle configuration to proceed.')" class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-slate-600 hover:bg-gray-50 transition relative">
+                    <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                    <span id="saved-count" class="absolute -top-1 -right-1 bg-slate-900 text-white text-[9px] w-4 h-4 rounded-full flex items-center justify-center font-bold">0</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-menu" class="fixed inset-0 z-[60] hidden" role="dialog" aria-modal="true">
-        <div id="menu-close-backdrop" class="fixed inset-0 bg-[#050810]/80 backdrop-blur-md"></div>
-        <div class="fixed inset-y-0 left-0 w-full max-w-xs glass-panel border-r border-gray-800 shadow-2xl flex flex-col z-10">
-            <div class="p-6 border-b border-gray-800/50 flex items-center justify-between">
-                <span class="text-lg font-black tracking-tight uppercase text-white">Veloce<span class="text-[#0066FF]">Motors</span></span>
-                <button id="menu-close" class="p-1 text-gray-400 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
-            </div>
-            <nav class="flex-1 overflow-y-auto p-6 space-y-2">
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="block px-4 py-3 rounded-lg text-sm font-medium text-gray-300 hover:bg-[#0066FF]/10 hover:text-[#0066FF] border border-transparent hover:border-[#0066FF]/20 transition">Inventory</a>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="block px-4 py-3 rounded-lg text-sm font-medium text-gray-300 hover:bg-[#0066FF]/10 hover:text-[#0066FF] border border-transparent hover:border-[#0066FF]/20 transition">Build & Price</a>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="block px-4 py-3 rounded-lg text-sm font-medium text-gray-300 hover:bg-[#0066FF]/10 hover:text-[#0066FF] border border-transparent hover:border-[#0066FF]/20 transition">Trade-In</a>
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="block px-4 py-3 rounded-lg text-sm font-medium text-gray-300 hover:bg-[#0066FF]/10 hover:text-[#0066FF] border border-transparent hover:border-[#0066FF]/20 transition">Services</a>
-            </nav>
-        </div>
-    </div>
-
-    <!-- Hero Showcase Section with Advanced Search Widget -->
-    <section class="relative bg-[#050810] py-24 md:py-32 px-4 flex items-center justify-center min-h-[600px] md:min-h-[850px] overflow-hidden">
-        <!-- Abstract Neon Glow Background Elements -->
-        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#0066FF]/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none"></div>
-        <div class="absolute bottom-0 right-1/4 w-80 h-80 bg-purple-600/10 rounded-full blur-[100px] mix-blend-screen pointer-events-none"></div>
-
-        <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?q=80&w=2000&auto=format&fit=crop" alt="Hero Supercar" class="w-full h-full object-cover opacity-40">
-            <div class="absolute inset-0 bg-gradient-to-b from-[#050810] via-transparent to-[#050810]"></div>
-        </div>
-
-        <div class="relative max-w-7xl mx-auto z-10 w-full px-2 flex flex-col items-center mt-10">
-            <div class="text-center max-w-3xl mb-12">
-                <span class="inline-block text-[10px] font-bold text-[#0066FF] bg-[#0066FF]/10 border border-[#0066FF]/30 px-3 py-1 rounded-full uppercase tracking-widest mb-6 backdrop-blur-sm">The Pinnacle of Automotive Engineering</span>
-                <h1 class="text-4xl md:text-7xl font-black tracking-tight text-white mb-6 uppercase leading-[1.1]">
-                    Command The <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0066FF] to-cyan-400">Road Ahead.</span>
-                </h1>
-                <p class="text-gray-400 text-sm md:text-base font-normal leading-relaxed">
-                    Discover our curated selection of hypercars, premium electric vehicles, and executive SUVs. Seamless digital acquisition, bespoke configurations, and global enclosed transport.
-                </p>
-            </div>
-
-            <!-- Glassmorphism Search Widget -->
-            <div class="w-full max-w-5xl glass-panel rounded-2xl p-4 md:p-6 shadow-2xl relative overflow-hidden">
-                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#0066FF] via-cyan-400 to-[#0066FF]"></div>
-                
-                <div class="flex border-b border-gray-800/60 mb-6 pb-4 gap-6">
-                    <button class="text-[#0066FF] font-bold text-xs uppercase tracking-wider border-b-2 border-[#0066FF] pb-4 -mb-4.5">Search Inventory</button>
-                    <button class="text-gray-500 hover:text-white font-bold text-xs uppercase tracking-wider transition pb-4 -mb-4.5">Build Custom</button>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-                    <div class="relative">
-                        <label class="block text-[10px] uppercase text-gray-500 font-bold mb-1.5 ml-1">Condition</label>
-                        <select class="w-full bg-[#050810]/50 border border-gray-800 rounded-lg py-3 px-4 text-sm text-white appearance-none focus:outline-none focus:border-[#0066FF] transition cursor-pointer">
-                            <option>All Conditions</option>
-                            <option>New Allocations</option>
-                            <option>Certified Pre-Owned</option>
-                        </select>
-                        <i data-lucide="chevron-down" class="w-4 h-4 absolute right-4 top-9 text-gray-500 pointer-events-none"></i>
-                    </div>
-                    <div class="relative">
-                        <label class="block text-[10px] uppercase text-gray-500 font-bold mb-1.5 ml-1">Make</label>
-                        <select class="w-full bg-[#050810]/50 border border-gray-800 rounded-lg py-3 px-4 text-sm text-white appearance-none focus:outline-none focus:border-[#0066FF] transition cursor-pointer">
-                            <option>Any Make</option>
-                            <option>Porsche</option>
-                            <option>McLaren</option>
-                            <option>Ferrari</option>
-                            <option>Mercedes-Benz</option>
-                        </select>
-                        <i data-lucide="chevron-down" class="w-4 h-4 absolute right-4 top-9 text-gray-500 pointer-events-none"></i>
-                    </div>
-                    <div class="relative">
-                        <label class="block text-[10px] uppercase text-gray-500 font-bold mb-1.5 ml-1">Body Style</label>
-                        <select class="w-full bg-[#050810]/50 border border-gray-800 rounded-lg py-3 px-4 text-sm text-white appearance-none focus:outline-none focus:border-[#0066FF] transition cursor-pointer">
-                            <option>Any Style</option>
-                            <option>Coupe</option>
-                            <option>SUV / Crossover</option>
-                            <option>Sedan</option>
-                            <option>Convertible</option>
-                        </select>
-                        <i data-lucide="chevron-down" class="w-4 h-4 absolute right-4 top-9 text-gray-500 pointer-events-none"></i>
-                    </div>
-                    <div class="relative">
-                        <label class="block text-[10px] uppercase text-gray-500 font-bold mb-1.5 ml-1">Max Price</label>
-                        <select class="w-full bg-[#050810]/50 border border-gray-800 rounded-lg py-3 px-4 text-sm text-white appearance-none focus:outline-none focus:border-[#0066FF] transition cursor-pointer">
-                            <option>No Max</option>
-                            <option>$100,000</option>
-                            <option>$250,000</option>
-                            <option>$500,000+</option>
-                        </select>
-                        <i data-lucide="chevron-down" class="w-4 h-4 absolute right-4 top-9 text-gray-500 pointer-events-none"></i>
-                    </div>
-                    <div class="flex items-end">
-                        <a href="https://friedazebalili.github.io/Demo/product-category.html" class="w-full h-[46px] bg-[#0066FF] hover:bg-[#0052CC] text-white rounded-lg flex items-center justify-center text-xs font-bold uppercase tracking-wider transition shadow-neon">
-                            <i data-lucide="search" class="w-4 h-4 mr-2"></i> Show 142 Vehicles
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Brand Partners Strip -->
-    <section class="border-y border-gray-800/50 bg-[#090D18] py-8 overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 flex justify-between items-center opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
-            <h3 class="text-[10px] uppercase font-bold tracking-widest text-gray-500 mr-8 whitespace-nowrap">Authorized Dealer Network</h3>
-            <div class="flex items-center gap-12 overflow-x-auto no-scrollbar w-full">
-                <!-- Using text as brand logo placeholders to ensure it loads fast and looks clean -->
-                <span class="text-xl font-serif font-bold text-white uppercase tracking-widest whitespace-nowrap">Porsche</span>
-                <span class="text-xl font-serif font-bold text-white uppercase tracking-widest whitespace-nowrap">McLaren</span>
-                <span class="text-xl font-serif font-bold text-white uppercase tracking-widest whitespace-nowrap">Aston Martin</span>
-                <span class="text-xl font-serif font-bold text-white uppercase tracking-widest whitespace-nowrap">Lamborghini</span>
-                <span class="text-xl font-serif font-bold text-white uppercase tracking-widest whitespace-nowrap">Bentley</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- Core Fleet Inventory Grid (SaaS-Inspired Cards) -->
-    <section class="max-w-7xl mx-auto px-4 py-20">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-                <h2 class="text-2xl md:text-4xl font-extrabold uppercase tracking-tight text-white mb-2">Exclusive Arrivals</h2>
-                <p class="text-sm text-gray-500">The latest bespoke additions to our global vault.</p>
-            </div>
-            <div class="flex gap-2">
-                <button class="bg-[#151B2C] border border-gray-800 p-2.5 rounded-lg text-white hover:text-[#0066FF] hover:border-[#0066FF]/50 transition"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
-                <button class="bg-[#151B2C] border border-gray-800 p-2.5 rounded-lg text-white hover:text-[#0066FF] hover:border-[#0066FF]/50 transition"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            
-            <!-- Car Card 1 -->
-            <div class="glass-panel border border-gray-800 rounded-2xl overflow-hidden flex flex-col group hover:border-[#0066FF]/40 hover:-translate-y-1 transition-all duration-300 relative">
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="w-full aspect-[16/10] overflow-hidden relative block">
-                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=800&auto=format&fit=crop" alt="Aero GT-R" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                    <div class="absolute top-4 left-4 bg-[#050810]/80 backdrop-blur text-white font-bold text-[9px] tracking-widest uppercase px-3 py-1.5 rounded border border-gray-700/50">2026 Model</div>
-                    <button class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#050810]/50 backdrop-blur flex items-center justify-center text-gray-300 hover:text-red-500 hover:bg-white transition"><i data-lucide="heart" class="w-4 h-4"></i></button>
-                </a>
-                <div class="p-6 flex flex-col flex-1 bg-gradient-to-b from-transparent to-[#050810]/80">
-                    <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-extrabold text-xl text-white tracking-tight group-hover:text-[#0066FF] transition">Apex Aero GT-R</h4>
-                        <span class="text-lg font-black text-white">$245,000</span>
-                    </div>
-                    <p class="text-xs text-[#0066FF] font-medium mb-5">Hyper Sport • V8 Twin-Turbo</p>
-                    
-                    <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="gauge" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">0-60 MPH</span>
-                                <span class="text-xs text-white font-semibold">2.7 Sec</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="activity" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Drivetrain</span>
-                                <span class="text-xs text-white font-semibold">RWD Track</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="settings" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Transmission</span>
-                                <span class="text-xs text-white font-semibold">8-Spd Dual Cl.</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="milestone" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Mileage</span>
-                                <span class="text-xs text-white font-semibold">1,240 mi</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="w-full block text-center border border-gray-700 text-white hover:bg-[#0066FF] hover:border-[#0066FF] py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition mt-auto group-hover:shadow-neon">
-                        View Details
-                    </a>
-                </div>
-            </div>
-
-            <!-- Car Card 2 -->
-            <div class="glass-panel border border-gray-800 rounded-2xl overflow-hidden flex flex-col group hover:border-[#0066FF]/40 hover:-translate-y-1 transition-all duration-300 relative">
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="w-full aspect-[16/10] overflow-hidden relative block">
-                    <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=800&auto=format&fit=crop" alt="Volt Matrix EV" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                    <div class="absolute top-4 left-4 bg-emerald-500/90 backdrop-blur text-white font-bold text-[9px] tracking-widest uppercase px-3 py-1.5 rounded border border-emerald-400/50">100% Electric</div>
-                    <button class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#050810]/50 backdrop-blur flex items-center justify-center text-gray-300 hover:text-red-500 hover:bg-white transition"><i data-lucide="heart" class="w-4 h-4"></i></button>
-                </a>
-                <div class="p-6 flex flex-col flex-1 bg-gradient-to-b from-transparent to-[#050810]/80">
-                    <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-extrabold text-xl text-white tracking-tight group-hover:text-emerald-400 transition">Volt Matrix Alpha</h4>
-                        <span class="text-lg font-black text-white">$89,900</span>
-                    </div>
-                    <p class="text-xs text-gray-400 font-medium mb-5">Luxury Sedan • Dual Motor AWD</p>
-                    
-                    <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="zap" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Battery</span>
-                                <span class="text-xs text-white font-semibold">150 kWh</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="battery-charging" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Est. Range</span>
-                                <span class="text-xs text-white font-semibold">520 Miles</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="cpu" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Autonomy</span>
-                                <span class="text-xs text-white font-semibold">Level 4 ADAS</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="milestone" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Mileage</span>
-                                <span class="text-xs text-white font-semibold">Brand New</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="w-full block text-center border border-gray-700 text-white hover:bg-emerald-600 hover:border-emerald-600 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition mt-auto group-hover:shadow-[0_0_15px_rgba(16,185,129,0.3)]">
-                        View Details
-                    </a>
-                </div>
-            </div>
-
-            <!-- Car Card 3 -->
-            <div class="glass-panel border border-gray-800 rounded-2xl overflow-hidden flex flex-col group hover:border-[#0066FF]/40 hover:-translate-y-1 transition-all duration-300 relative">
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="w-full aspect-[16/10] overflow-hidden relative block">
-                    <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=800&auto=format&fit=crop" alt="Vanguard X-Terrain" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-                    <div class="absolute top-4 left-4 bg-purple-600/90 backdrop-blur text-white font-bold text-[9px] tracking-widest uppercase px-3 py-1.5 rounded border border-purple-400/50">Premium SUV</div>
-                    <button class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#050810]/50 backdrop-blur flex items-center justify-center text-gray-300 hover:text-red-500 hover:bg-white transition"><i data-lucide="heart" class="w-4 h-4"></i></button>
-                </a>
-                <div class="p-6 flex flex-col flex-1 bg-gradient-to-b from-transparent to-[#050810]/80">
-                    <div class="flex justify-between items-start mb-1">
-                        <h4 class="font-extrabold text-xl text-white tracking-tight group-hover:text-purple-400 transition">Vanguard X-Terrain</h4>
-                        <span class="text-lg font-black text-white">$118,500</span>
-                    </div>
-                    <p class="text-xs text-gray-400 font-medium mb-5">Luxury Utility • Twin-Scroll V6</p>
-                    
-                    <div class="grid grid-cols-2 gap-4 mb-6">
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="shield" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Specification</span>
-                                <span class="text-xs text-white font-semibold">Armor Pack</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="navigation-2" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Terrain Mode</span>
-                                <span class="text-xs text-white font-semibold">All-Surface AWD</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="users" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Seating</span>
-                                <span class="text-xs text-white font-semibold">7-Passenger</span>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-3 bg-[#050810] rounded-lg p-2.5 border border-gray-800/50">
-                            <i data-lucide="milestone" class="w-4 h-4 text-gray-500"></i>
-                            <div class="flex flex-col">
-                                <span class="text-[9px] text-gray-500 uppercase tracking-wider font-bold">Mileage</span>
-                                <span class="text-xs text-white font-semibold">12 mi (Delivery)</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="w-full block text-center border border-gray-700 text-white hover:bg-purple-600 hover:border-purple-600 py-3 rounded-lg text-xs font-bold uppercase tracking-wider transition mt-auto group-hover:shadow-[0_0_15px_rgba(147,51,234,0.3)]">
-                        View Details
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="mt-12 text-center">
-            <a href="https://friedazebalili.github.io/Demo/product-category.html" class="inline-flex items-center gap-2 bg-[#151B2C] border border-gray-800 text-white px-8 py-3 rounded-full text-xs font-bold uppercase tracking-wider hover:border-[#0066FF] hover:text-[#0066FF] transition">
-                Explore Full Inventory Collection <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </a>
-        </div>
-    </section>
-
-    <!-- Professional Dealership Services / Value Proposition -->
-    <section class="relative bg-[#050810] py-20 border-t border-gray-900 overflow-hidden">
-        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGcgc3Ryb2tlPSIjMUExQjI2IiBzdHJva2Utd2lkdGg9IjEiIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCI+PHBhdGggZD0iTTAgNjBoNjBNNjAgMGwwIDYwIi8+PC9nPjwvc3ZnPg==')] opacity-20 pointer-events-none"></div>
-        <div class="max-w-7xl mx-auto px-4 relative z-10">
-            
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <h2 class="text-2xl md:text-4xl font-extrabold uppercase tracking-tight text-white mb-4">The Veloce Standard</h2>
-                <p class="text-sm text-gray-400">Beyond the showroom. We provide a full-spectrum digital automotive ownership experience tailored for high-net-worth acquisitions.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Service 1 -->
-                <div class="glass-panel p-8 rounded-2xl border border-gray-800/80 hover:border-[#0066FF]/50 hover:bg-[#151B2C]/80 transition duration-300 group">
-                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#0066FF] to-blue-800 flex items-center justify-center mb-6 shadow-neon">
-                        <i data-lucide="calculator" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white uppercase tracking-tight mb-3">Structured Financing</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed mb-6">Access institutional-grade lending, bespoke lease configurations, and crypto-collateralized loans directly through our secure client portal.</p>
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="text-xs font-bold text-[#0066FF] uppercase tracking-wider group-hover:underline flex items-center gap-1">Apply Online <i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
-                </div>
-
-                <!-- Service 2 -->
-                <div class="glass-panel p-8 rounded-2xl border border-gray-800/80 hover:border-[#0066FF]/50 hover:bg-[#151B2C]/80 transition duration-300 group">
-                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#0066FF] to-blue-800 flex items-center justify-center mb-6 shadow-neon">
-                        <i data-lucide="arrow-right-left" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white uppercase tracking-tight mb-3">Asset Trade-In</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed mb-6">Seamlessly swap your current exotic or luxury vehicle. We provide instant digital appraisals based on real-time global auction matrices.</p>
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="text-xs font-bold text-[#0066FF] uppercase tracking-wider group-hover:underline flex items-center gap-1">Get Appraisal <i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
-                </div>
-
-                <!-- Service 3 -->
-                <div class="glass-panel p-8 rounded-2xl border border-gray-800/80 hover:border-[#0066FF]/50 hover:bg-[#151B2C]/80 transition duration-300 group">
-                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#0066FF] to-blue-800 flex items-center justify-center mb-6 shadow-neon">
-                        <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-white uppercase tracking-tight mb-3">Service & Vault</h3>
-                    <p class="text-xs text-gray-400 leading-relaxed mb-6">Certified master technicians handle everything from routine maintenance schedules to climate-controlled secure vault storage for your fleet.</p>
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="text-xs font-bold text-[#0066FF] uppercase tracking-wider group-hover:underline flex items-center gap-1">Book Service <i data-lucide="arrow-up-right" class="w-3 h-3"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Global Deep Theme Footer -->
-    <footer class="bg-[#03050A] text-gray-400 text-xs border-t border-gray-900/80">
+    <!-- MAIN VIEW CONTAINER (SPA Target) -->
+    <main class="min-h-screen">
         
-        <!-- Newsletter Pre-Footer -->
-        <div class="border-b border-gray-900">
-            <div class="max-w-7xl mx-auto px-4 py-12 flex flex-col md:flex-row items-center justify-between gap-6">
-                <div>
-                    <h3 class="text-white text-lg font-bold uppercase tracking-tight">Join The Inner Circle</h3>
-                    <p class="text-gray-500 mt-1">Receive off-market allocation alerts and industry analytics.</p>
-                </div>
-                <div class="w-full md:w-auto flex flex-col sm:flex-row gap-2 max-w-md">
-                    <input type="email" placeholder="Enter your email address" class="w-full sm:w-64 bg-[#0D1322] border border-gray-800 rounded-lg py-3 px-4 text-white focus:outline-none focus:border-[#0066FF] transition">
-                    <button class="bg-[#0066FF] hover:bg-blue-700 text-white font-bold uppercase tracking-wider rounded-lg px-6 py-3 transition shadow-neon">Subscribe</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-8 md:gap-12">
+        <!-- VIEW 1: SHOWROOM (Home/Grid View) -->
+        <div id="view-showroom" class="block animate-fadeIn">
             
-            <div class="md:col-span-4 space-y-6">
-                <a href="https://friedazebalili.github.io/Demo/product-category.html" class="flex items-center gap-2">
-                    <div class="bg-[#0066FF] p-1.5 rounded">
-                        <i data-lucide="gauge" class="w-5 h-5 text-white"></i>
+            <!-- Hero Header Banner -->
+            <section class="bg-white border-b border-gray-200 py-16 md:py-24 px-4 text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-70"></div>
+                <div class="relative max-w-3xl mx-auto">
+                    <span class="inline-block text-[10px] font-bold tracking-widest uppercase text-slate-400 border border-gray-200 rounded-full px-3 py-1 bg-gray-50 mb-4">Official Showroom Portfolio</span>
+                    <h1 class="text-3xl md:text-5xl font-black text-slate-900 tracking-tight uppercase mb-6 leading-tight">
+                        Bespoke Mobility Architecture
+                    </h1>
+                    <p class="text-slate-500 text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
+                        Filter and view through 15 structured premium classes optimized with detailed technical evaluation sheets, engine profiles, and local pricing.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Dynamic Filter Bar Layer -->
+            <section class="max-w-7xl mx-auto px-4 pt-12">
+                <div class="flex items-center justify-between border-b border-gray-200 pb-4 mb-8">
+                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+                        <button onclick="filterCategory('all')" id="btn-cat-all" class="cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-slate-900 text-white border border-transparent">All Vehicles (15)</button>
+                        <button onclick="filterCategory('Luxury')" id="btn-cat-Luxury" class="cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-white text-slate-600 border border-gray-200 hover:border-gray-400">Luxury Tier</button>
+                        <button onclick="filterCategory('Sports')" id="btn-cat-Sports" class="cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-white text-slate-600 border border-gray-200 hover:border-gray-400">Sports & Performance</button>
+                        <button onclick="filterCategory('Electric')" id="btn-cat-Electric" class="cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-white text-slate-600 border border-gray-200 hover:border-gray-400">Pure Electric</button>
+                        <button onclick="filterCategory('Everyday')" id="btn-cat-Everyday" class="cat-btn px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition bg-white text-slate-600 border border-gray-200 hover:border-gray-400">Everyday Classes</button>
                     </div>
-                    <span class="text-base font-black tracking-tight uppercase text-white">Veloce<span class="text-[#0066FF]">Motors</span></span>
-                </a>
-                <p class="leading-relaxed text-gray-500">
-                    The preeminent digital architecture for exotic, luxury, and hypercar acquisitions. Precision engineering meets seamless procurement logic.
-                </p>
-                <div class="space-y-3 pt-2">
-                    <p class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-[#0066FF]"></i> <span>Silicon Valley HQ | Global Dispatch</span></p>
-                    <p class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-[#0066FF]"></i> <span>+1 (800) 555-VELOCE</span></p>
-                    <p class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-[#0066FF]"></i> <span>allocations@velocemotors.com</span></p>
+                    <span class="text-xs font-medium text-slate-400 hidden sm:inline" id="fleet-indicator">Showing 15 Assets</span>
                 </div>
-            </div>
 
-            <div class="md:col-span-2 space-y-4">
-                <h4 class="text-white font-bold uppercase tracking-widest text-[10px]">Showroom</h4>
-                <ul class="space-y-3">
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">All Inventory</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">Hypercars</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">SUVs & Estates</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">Electric / Hybrid</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">Classic & Track</a></li>
-                </ul>
-            </div>
-
-            <div class="md:col-span-3 space-y-4">
-                <h4 class="text-white font-bold uppercase tracking-widest text-[10px]">Digital Services</h4>
-                <ul class="space-y-3">
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">Apply for Financing</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">Value Your Trade</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">Bespoke Build Tool</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">Schedule Service</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-[#0066FF] transition">Enclosed Transport</a></li>
-                </ul>
-            </div>
-
-            <div class="md:col-span-3 space-y-4">
-                <h4 class="text-white font-bold uppercase tracking-widest text-[10px]">Corporate Info</h4>
-                <ul class="space-y-3">
-                    <li><a href="https://friedazebalili.github.io/Demo/about-us.html" class="hover:text-[#0066FF] transition">About Us</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/about-us.html" class="hover:text-[#0066FF] transition">Careers</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/about-us.html" class="hover:text-[#0066FF] transition">Terms of Service</a></li>
-                    <li><a href="https://friedazebalili.github.io/Demo/about-us.html" class="hover:text-[#0066FF] transition">Privacy Matrix</a></li>
-                </ul>
-                <div class="flex gap-4 pt-4 text-sm text-gray-500">
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white transition"><i data-lucide="instagram" class="w-5 h-5"></i></a>
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white transition"><i data-lucide="twitter" class="w-5 h-5"></i></a>
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white transition"><i data-lucide="youtube" class="w-5 h-5"></i></a>
-                    <a href="https://friedazebalili.github.io/Demo/product-category.html" class="hover:text-white transition"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <!-- Core Dynamic Cards Matrix Grid Layout -->
+                <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-24">
+                    <!-- Dynamic rendering injections via javascript data loop structure -->
                 </div>
-            </div>
+            </section>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 py-6 border-t border-gray-900/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-gray-600 text-[10px]">
-            <p>&copy; 2026 Veloce Motors International Inc. All rights reserved.</p>
-            <p>Designed for Ultimate Performance.</p>
+        <!-- VIEW 2: PRODUCT DETAIL (Single Product View) -->
+        <div id="view-product" class="hidden opacity-0 transition-opacity duration-300">
+            <!-- Dynamic data structural content injection container layout -->
+            <div id="product-content-target"></div>
+        </div>
+
+    </main>
+
+    <!-- Structural Minimalist Footer Layout Framework -->
+    <footer class="bg-white border-t border-gray-200 py-12 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="text-xs font-bold tracking-widest uppercase text-slate-900">AURA MOTORS</span>
+            <p>&copy; 2026 Aura Automotive Systems Inc. Engineered completely within a fully functional unified matrix.</p>
+            <div class="flex gap-4 font-semibold text-slate-600">
+                <button onclick="router.home()" class="hover:text-slate-900">Showroom Vault</button>
+                <a href="#" class="hover:text-slate-900">Terms of Registry</a>
+            </div>
         </div>
     </footer>
 
-    <!-- Logic Controller Scripts -->
+    <!-- GLOBAL DATA STRUCTURE & LOGIC ENGINE CONTROLLER ARCHITECTURE -->
     <script>
-        // Initialize dynamic vector icon graphics
-        lucide.createIcons();
+        // Comprehensive 15 Car Class Structured Production Array Data Matrix
+        const CAR_FLEET_DATA = [
+            {
+                id: "aur-001",
+                make: "Lexus",
+                model: "LS 500h Executive",
+                category: "Luxury",
+                price: 17200000,
+                tag: "Flagship Sedan",
+                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=1000&auto=format&fit=crop",
+                tagline: "The absolute standard of executive Japanese luxury engineering.",
+                specs: {
+                    engine: "3.5L V6 Multi-Stage Hybrid System",
+                    horsepower: "354 hp Combined Multi-Drive",
+                    transmission: "Multi-Stage Hybrid Transmission (CVT & 4-Speed Auto Combined)",
+                    drivetrain: "AWD (Intelligent All-Wheel Drive Matrix)",
+                    fuel: "Premium Gasoline Hybrid Synergy",
+                    mileage: "Brand New Build Allocation",
+                    acceleration: "5.4 seconds (0-100 km/h)"
+                },
+                summary: "Features ultimate premium comfort alignments, semi-aniline executive lounge seating configurations, adaptive computerized variable suspension tracking architectures, and full integrated safety radar sensor arrays."
+            },
+            {
+                id: "aur-002",
+                make: "Porsche",
+                model: "911 Carrera S (992)",
+                category: "Sports",
+                price: 18600000,
+                tag: "Performance Coupe",
+                image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Uncompromising track capability configured perfectly for public roadways.",
+                specs: {
+                    engine: "3.0L Twin-Turbocharged Boxer 6-Cylinder",
+                    horsepower: "450 hp @ 6,500 rpm",
+                    transmission: "8-Speed Porsche Doppelkupplung (PDK) Automatic",
+                    drivetrain: "RWD (Rear-Wheel Architecture)",
+                    fuel: "Premium High-Octane Gasoline",
+                    mileage: "42 km (Delivery Testing Only)",
+                    acceleration: "3.5 seconds (0-100 km/h)"
+                },
+                summary: "Equipped with advanced active aerodynamic spoiler configurations, rear axle steering mechanisms, sport exhaust active management systems, and a premium cockpit workspace interface design layout."
+            },
+            {
+                id: "aur-003",
+                make: "Nissan",
+                model: "Ariya e-4ORCE Premier",
+                category: "Electric",
+                price: 7900000,
+                tag: "Crossover EV",
+                image: "https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Dual-motor precision control engineered onto a fully silent chassis infrastructure.",
+                specs: {
+                    engine: "Dual High-Output Electric Motors (Solid-State Control Platform)",
+                    horsepower: "389 hp Dual System",
+                    transmission: "Single-Speed Constant-Ratio Reduction Gearbox",
+                    drivetrain: "e-4ORCE All-Wheel Drive Management",
+                    fuel: "91 kWh High-Density Lithium-Ion Battery Battery Pack",
+                    mileage: "Factory Fresh Allocation",
+                    acceleration: "5.1 seconds (0-100 km/h)"
+                },
+                summary: "Features a modern spacious lounge-like floor design, dynamic dual-motor torque vectoring systems, continuous OTA firmware support loops, and full automated digital parking assistant scripts."
+            },
+            {
+                id: "aur-004",
+                make: "Toyota",
+                model: "Camry Hybrid Leather Edition",
+                category: "Everyday",
+                price: 4350000,
+                tag: "Midsize Sedan",
+                image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?q=80&w=1000&auto=format&fit=crop",
+                tagline: "The definitive benchmark for everyday executive commuting reliability.",
+                specs: {
+                    engine: "2.5L 4-Cylinder Dynamic Force Engine Engine",
+                    horsepower: "211 hp System Total",
+                    transmission: "Electronically Controlled CVT Variable Assembly",
+                    drivetrain: "FWD (Front-Wheel Drivetrain Class)",
+                    fuel: "Regular Unleaded Hybrid Setup",
+                    mileage: "12 km Delivery Metrics",
+                    acceleration: "7.8 seconds (0-100 km/h)"
+                },
+                summary: "Highly optimized thermal fuel efficiency patterns, quiet road vibration mitigation profiles, genuine premium targeted upholstery design builds, and full Safety Sense dynamic tracking."
+            },
+            {
+                id: "aur-005",
+                make: "Honda",
+                model: "Civic Type R (FL5)",
+                category: "Sports",
+                price: 4990000,
+                tag: "Hot Hatchback",
+                image: "https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?q=80&w=1000&auto=format&fit=crop",
+                tagline: "The pure mechanical connection layout for high-intensity tracking enthusiasts.",
+                specs: {
+                    engine: "2.0L VTEC Turbocharged Inline 4-Cylinder",
+                    horsepower: "330 hp @ 6,500 rpm",
+                    transmission: "6-Speed Close-Ratio Manual with Active Rev-Matching",
+                    drivetrain: "FWD with Helical Limited-Slip Differential (LSD)",
+                    fuel: "Premium Gasoline Type",
+                    mileage: "180 km Track Validation Base",
+                    acceleration: "5.3 seconds (0-100 km/h)"
+                },
+                summary: "Features dynamic functional underbody ground effect diffusor channels, integrated structural safety roll metrics, lightweight sport micro-suede performance seating arrays, and real-time custom telemetry monitors."
+            },
+            {
+                id: "aur-006",
+                make: "Mercedes-Benz",
+                model: "S-Class S500 Long Range",
+                category: "Luxury",
+                price: 19800000,
+                tag: "Elite Prestige Class",
+                image: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Unrivaled executive travel matrix containing automated ambient isolation infrastructure.",
+                specs: {
+                    engine: "3.0L Inline 6-Cylinder Turbo with Mild Hybrid EQ Boost Boost",
+                    horsepower: "435 hp + 22 hp Electric Assist",
+                    transmission: "9G-TRONIC 9-Speed Automatic Transmission System",
+                    drivetrain: "4MATIC Permanent All-Wheel Drive Configuration",
+                    fuel: "Premium Gasoline Mild-Hybrid Variant",
+                    mileage: "Brand New Model",
+                    acceleration: "4.9 seconds (0-100 km/h)"
+                },
+                summary: "Equipped with specialized airmatic active dampening air suspension mechanics, predictive roadway scanners, augmented reality navigation projection units, and isolated acoustic windows."
+            },
+            {
+                id: "aur-007",
+                make: "BMW",
+                model: "7 Series 740i M-Sport",
+                category: "Luxury",
+                price: 15400000,
+                tag: "Avant-Garde Luxury",
+                image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Expressive technological masterpiece for forward-thinking modern visionaries.",
+                specs: {
+                    engine: "3.0L TwinPower Turbo Inline 6-Cylinder Engine",
+                    horsepower: "381 hp Twin Scroll",
+                    transmission: "8-Speed Sport Steptronic Automatic",
+                    drivetrain: "Rear-Wheel Intelligent Setup",
+                    fuel: "Premium Gas Class",
+                    mileage: "24 km Deliverables Portfolio",
+                    acceleration: "5.4 seconds (0-100 km/h)"
+                },
+                summary: "Includes a massive 31.3-inch rear theater entertainment screen array drop-down system, full integrated crystal glass interior UI touch points, and advanced semi-autonomous highway navigation routines."
+            },
+            {
+                id: "aur-008",
+                make: "Tesla",
+                model: "Model Y Performance",
+                category: "Electric",
+                price: 7200000,
+                tag: "Utility Electric",
+                image: "https://images.unsplash.com/photo-1619767886558-efdc259cde1a?q=80&w=1000&auto=format&fit=crop",
+                tagline: "The ultra-efficient minimalist acceleration king for modern tech spaces.",
+                specs: {
+                    engine: "Dual Ultra-Efficient AC Permanent Magnet/Induction Motors",
+                    horsepower: "456 hp Equivalent Core Output",
+                    transmission: "Single Speed Direct Drive Transmission",
+                    drivetrain: "Dual Motor Intelligent All-Wheel Drive Layout",
+                    fuel: "Lithium Performance Cell Array Architecture",
+                    mileage: "Factory Fresh Delivery Profile",
+                    acceleration: "3.7 seconds (0-100 km/h)"
+                },
+                summary: "Features structural safety autopilot software packages, high-capacity utility cabin cargo configurations, panoramic glass sky roof design integration, and immediate access to global high-speed charging grids."
+            },
+            {
+                id: "aur-009",
+                make: "Mazda",
+                model: "CX-60 XD-Hybrid Exclusive",
+                category: "Everyday",
+                price: 5100000,
+                tag: "Premium SUV Class",
+                image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1000&auto=format&fit=crop",
+                tagline: "A refined mechanical connection layout that elevates daily sport utility requirements.",
+                specs: {
+                    engine: "3.3L inline 6-Cylinder e-SKYACTIV D Clean Diesel Setup",
+                    horsepower: "254 hp Heavy Duty Vectoring",
+                    transmission: "8-Speed Automatic Clutchless Gearbox Design",
+                    drivetrain: "i-ACTIV AWD Torque Vectoring Platform",
+                    fuel: "Clean Diesel Mild M Hybrid Boost System",
+                    mileage: "110 km Testing Deployment",
+                    acceleration: "7.3 seconds (0-100 km/h)"
+                },
+                summary: "Features rear-biased premium vehicle balancing dynamics, hand-crafted interior natural wood texturing elements, localized smart facial recognition cockpit settings personalization protocols."
+            },
+            {
+                id: "aur-010",
+                make: "Subaru",
+                model: "Forester Sport AWD",
+                category: "Everyday",
+                price: 3850000,
+                tag: "Outdoor Adventure Utility",
+                image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Built for true durability and rugged offroad surface traction tracking.",
+                specs: {
+                    engine: "2.0L Boxer 4-Cylinder Direct Injection System Engine",
+                    horsepower: "145 hp Constant Output",
+                    transmission: "Lineartronic CVT Simulated Manual Paddle Shifter",
+                    drivetrain: "Symmetrical Symmetrical Active All-Wheel Drive",
+                    fuel: "Regular Unleaded Fuel System",
+                    mileage: "Brand New Build",
+                    acceleration: "9.5 seconds (0-100 km/h)"
+                },
+                summary: "Equipped with dynamic dual-mode X-MODE rough terrain crawling software arrays, structurally protective lower perimeter skid shields, clear view surround safety monitoring camera lenses."
+            },
+            {
+                id: "aur-011",
+                make: "Nissan",
+                model: "GT-R Nismo Performance Edition",
+                category: "Sports",
+                price: 28600000,
+                tag: "Track Weapon",
+                image: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?q=80&w=1000&auto=format&fit=crop",
+                tagline: "A monstrous mechanical force engineered for competitive absolute speed supremacy.",
+                specs: {
+                    engine: "3.8L Twin-Turbocharged V6 VR38DETT Platform Engine",
+                    horsepower: "600 hp @ 6,800 rpm Base Tuning",
+                    transmission: "6-Speed Dual-Clutch Sequential Transmission Module",
+                    drivetrain: "ATTESA E-TS All-Wheel Drive System with Rear Transaxle",
+                    fuel: "Premium High-Octane Pro Performance Gasoline",
+                    mile5ge: "550 km Delivery Calibration Tracking Portfolio",
+                    acceleration: "2.8 seconds (0-100 km/h)"
+                },
+                summary: "Features full carbon-fiber light body component layouts, massive racing specification carbon ceramic braking components, specialized Recaro tracking seating clusters, and computational downforce balancing."
+            },
+            {
+                id: "aur-012",
+                make: "Suzuki",
+                model: "Jimny XC 4x4",
+                category: "Everyday",
+                price: 2200000,
+                tag: "Compact Offroader",
+                image: "https://images.unsplash.com/photo-1532581291347-9c39cf10a73c?q=80&w=1000&auto=format&fit=crop",
+                tagline: "The legendary lightweight structural compact mechanical crawler format.",
+                specs: {
+                    engine: "1.5L 4-Cylinder Naturally Aspirated Engine Class",
+                    horsepower: "102 hp Ultra Resilient Build",
+                    transmission: "5-Speed Mechanical Manual Override Gearbox Unit",
+                    drivetrain: "Part-Time ALLGRIP PRO 4WD System with Low-Range Transfer Gear",
+                    fuel: "Regular Unleaded Gas Matrix",
+                    mileage: "5 km Ultra Clean Rollout",
+                    acceleration: "12.0 seconds (0-100 km/h)"
+                },
+                summary: "Features authentic tough ladder frame structural underpinnings, high-clearance functional approach/departure angles, hard-wearing interior industrial structural texturing composites."
+            },
+            {
+                id: "aur-013",
+                make: "Audi",
+                model: "A6 Avant Premium Estate",
+                category: "Luxury",
+                price: 9400000,
+                tag: "Executive Touring Wagon",
+                image: "https://images.unsplash.com/photo-1606225457115-9b0de873c5db?q=80&w=1000&auto=format&fit=crop",
+                tagline: "The ultimate cross-continental touring wagon matching space with high elegance.",
+                specs: {
+                    engine: "2.0L TFSI 4-Cylinder Turbocharged Engine Profile",
+                    horsepower: "261 hp Variable Scroll",
+                    transmission: "7-Speed S-Tronic Dual-Clutch Gear Unit Assembly",
+                    drivetrain: "quattro Ultra Intelligent All-Wheel Drive Management",
+                    fuel: "Premium Gas Class Setup",
+                    mileage: "15 km Delivery Target Check",
+                    acceleration: "6.2 seconds (0-100 km/h)"
+                },
+                summary: "Massive rear luggage capacity frameworks, clean line luxury aesthetics, dual digital dashboard matrix screen display consoles, adaptive highway radar cruise protocols."
+            },
+            {
+                id: "aur-014",
+                make: "Mitsubishi",
+                model: "Outlander PHEV Evolution",
+                category: "Electric",
+                price: 5450000,
+                tag: "Plug-In Hybrid SUV",
+                image: "https://images.unsplash.com/photo-1542282088-fe8426682b8f?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Advanced independent electrical drive arrays built across multi-terrain software mapping.",
+                specs: {
+                    engine: "2.4L MIVEC Engine coupled with Dual Electric Drive Motors",
+                    horsepower: "248 hp Combined Active System Hybrid",
+                    transmission: "Direct Drive Electronic Planetary Transmission Matrix",
+                    drivetrain: "Super All-Wheel Control (S-AWC) System Vectoring",
+                    fuel: "Plug-In Electric Hybrid Integration Setup (20 kWh Battery)",
+                    mileage: "Factory Clean Inventory Build",
+                    acceleration: "7.5 seconds (0-100 km/h)"
+                },
+                summary: "Provides an 85 km pure non-gasoline electric drive operation range spectrum radius, flexible fold-away third-row seating configurations, direct fast-charge household grid adapters."
+            },
+            {
+                id: "aur-015",
+                make: "Honda",
+                model: "Fit / Jazz e:HEV Home",
+                category: "Everyday",
+                price: 2300000,
+                tag: "Compact City Hatchback",
+                image: "https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?q=80&w=1000&auto=format&fit=crop",
+                tagline: "Intelligent layout spatial economy masterclass optimized for dense city centers.",
+                specs: {
+                    engine: "1.5L i-VTEC Engine featuring Two Internal Electric Motor Modules",
+                    horsepower: "109 hp System Efficiency Build",
+                    transmission: "e-CVT Fixed Gear Acceleration Unit Configuration",
+                    drivetrain: "FWD Class Format Architecture",
+                    fuel: "Ultra Fuel Economy Hybrid Mode Gasoline Setup",
+                    mileage: "9 km Storage Transfer Yard Matrix",
+                    acceleration: "9.4 seconds (0-100 km/h)"
+                },
+                summary: "Legendary modular fold-flat rear magic seat flexibility mechanics, ultra-wide low sight line panoramic driver viewing glass, active proximity pedestrian collision mitigation logic protocols."
+            }
+        ];
 
-        // Mobile Responsive Navigation Sidebar Overlay Logic
-        const menuOpenBtn = document.getElementById('menu-open');
-        const menuCloseBtn = document.getElementById('menu-close');
-        const menuCloseBackdrop = document.getElementById('menu-close-backdrop');
-        const mobileMenuInstance = document.getElementById('mobile-menu');
-
-        function toggleMobileMenu() {
-            mobileMenuInstance.classList.toggle('hidden');
+        // Currency Presentation Converter Function Helper
+        function formatYen(amount) {
+            return new Intl.NumberFormat('ja-JP', { style: 'currency', currency: 'JPY', currencyDisplay: 'code' })
+                .format(amount)
+                .replace("JPY", "¥");
         }
 
-        menuOpenBtn.addEventListener('click', toggleMobileMenu);
-        menuCloseBtn.addEventListener('click', toggleMobileMenu);
-        menuCloseBackdrop.addEventListener('click', toggleMobileMenu);
+        // Internal SPA Application Router Component Logic Structure
+        const router = {
+            home: function() {
+                document.getElementById('view-product').classList.add('hidden');
+                document.getElementById('view-product').classList.remove('opacity-100');
+                
+                const showroom = document.getElementById('view-showroom');
+                showroom.classList.remove('hidden');
+                showroom.classList.add('block');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+            detail: function(carId) {
+                const carObj = CAR_FLEET_DATA.find(c => c.id === carId);
+                if (!carObj) return;
+
+                // Render dynamic item view inside target node layout container
+                const targetNode = document.getElementById('product-content-target');
+                targetNode.innerHTML = generateProductPageMarkup(carObj);
+
+                // Transition viewport states
+                document.getElementById('view-showroom').classList.add('hidden');
+                document.getElementById('view-showroom').classList.remove('block');
+                
+                const productView = document.getElementById('view-product');
+                productView.classList.remove('hidden');
+                setTimeout(() => {
+                    productView.classList.add('opacity-100');
+                    lucide.createIcons();
+                }, 50);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        };
+
+        // DOM Render Generator Markup Template Framework for Home Grid Cards
+        function generateCarCardMarkup(car) {
+            return `
+                <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl hover:border-slate-300 transition-all duration-300 flex flex-col group">
+                    <div onclick="router.detail('${car.id}')" class="w-full aspect-[16/10] bg-gray-100 overflow-hidden relative cursor-pointer">
+                        <img src="${car.image}" alt="${car.model}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-102">
+                        <span class="absolute top-4 left-4 bg-slate-900 text-white font-bold text-[9px] tracking-widest uppercase px-2.5 py-1 rounded">${car.tag}</span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-1">
+                        <div class="flex justify-between items-start gap-2 mb-1">
+                            <h3 onclick="router.detail('${car.id}')" class="font-black text-lg text-slate-900 uppercase tracking-tight hover:text-slate-600 transition cursor-pointer">${car.make} <span class="font-normal text-gray-500">${car.model}</span></h3>
+                            <span class="text-sm font-black text-slate-900 whitespace-nowrap">${formatYen(car.price)}</span>
+                        </div>
+                        <p class="text-xs text-slate-400 font-medium mb-4">${car.category} Fleet Allocation</p>
+                        <p class="text-xs text-slate-500 leading-relaxed font-normal mb-6 line-clamp-2">${car.tagline}</p>
+                        
+                        <!-- Core Highline Spec Tags inside card base display -->
+                        <div class="grid grid-cols-2 gap-2 border-t border-b border-gray-100 my-4 py-3 text-[11px] text-slate-500 font-medium">
+                            <div class="flex items-center gap-1.5 truncate"><i data-lucide="cpu" class="w-3.5 h-3.5 text-gray-400 flex-shrink-0"></i> ${car.specs.horsepower.split('@')[0]}</div>
+                            <div class="flex items-center gap-1.5 truncate"><i data-lucide="activity" class="w-3.5 h-3.5 text-gray-400 flex-shrink-0"></i> ${car.specs.drivetrain.split(' ')[0]}</div>
+                        </div>
+
+                        <div class="flex gap-2 mt-auto pt-2">
+                            <button onclick="router.detail('${car.id}')" class="flex-1 text-center bg-slate-950 text-white font-bold text-[11px] uppercase tracking-wider py-3 rounded-lg hover:bg-slate-800 transition">Analyze Specifications</button>
+                            <button onclick="toggleSaveInquiry(this)" class="px-3 border border-gray-200 rounded-lg text-slate-400 hover:text-slate-900 hover:bg-gray-50 transition"><i data-lucide="bookmark" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // DOM Render Detailed Multi-Column Product View Template Markup
+        function generateProductPageMarkup(car) {
+            return `
+                <div class="bg-white border-b border-gray-200 py-6">
+                    <div class="max-w-7xl mx-auto px-4 flex items-center gap-2">
+                        <button onclick="router.home()" class="text-xs font-bold text-slate-500 hover:text-slate-900 uppercase tracking-wider flex items-center gap-1 transition"><i data-lucide="arrow-left" class="w-4 h-4"></i> Return to Showroom</button>
+                        <span class="text-gray-300">/</span>
+                        <span class="text-xs font-medium text-slate-400 uppercase tracking-wider">${car.make} Inventory Engine Specification Sheet Layout Matrix</span>
+                    </div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-4 py-12 md:py-16">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                        
+                        <!-- Product View Screen Area Left -->
+                        <div class="lg:col-span-7 space-y-6">
+                            <div class="w-full aspect-[16/10] bg-gray-100 rounded-2xl overflow-hidden border border-gray-200">
+                                <img src="${car.image}" alt="${car.model}" class="w-full h-full object-cover">
+                            </div>
+                            <div class="p-6 bg-gray-50 border border-gray-200 rounded-xl">
+                                <h3 class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2">Technical Summary Report</h3>
+                                <p class="text-sm text-slate-600 leading-relaxed font-normal">${car.summary}</p>
+                            </div>
+                        </div>
+
+                        <!-- Technical Specification Workspace Right -->
+                        <div class="lg:col-span-5 space-y-8">
+                            <div>
+                                <span class="inline-block bg-slate-100 text-slate-800 font-bold text-[10px] tracking-widest uppercase px-2.5 py-1 rounded mb-3">${car.tag}</span>
+                                <h2 class="text-3xl font-black uppercase text-slate-900 tracking-tight leading-none">${car.make}</h2>
+                                <h3 class="text-xl font-normal text-slate-500 uppercase tracking-wide mt-1 mb-4">${car.model}</h3>
+                                <div class="text-2xl font-black text-slate-950">${formatYen(car.price)}</div>
+                                <p class="text-xs text-slate-400 mt-1 font-medium">Standard import validation fees and local environmental dynamic pricing configuration inclusive.</p>
+                            </div>
+
+                            <!-- Spec Metrics Matrix Blocks Grid Layout -->
+                            <div>
+                                <h4 class="text-xs font-bold uppercase tracking-widest text-slate-400 border-b border-gray-200 pb-2 mb-4">Detailed Performance Engine Profiles</h4>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center py-2 border-b border-gray-100 text-xs">
+                                        <span class="font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="cpu" class="w-3.5 h-3.5"></i> Power System Variant</span>
+                                        <span class="font-semibold text-slate-900 text-right max-w-xs">${car.specs.engine}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-gray-100 text-xs">
+                                        <span class="font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Total Output Tuning</span>
+                                        <span class="font-semibold text-slate-900 text-right">${car.specs.horsepower}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-gray-100 text-xs">
+                                        <span class="font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="sliders" class="w-3.5 h-3.5"></i> Transmission Unit</span>
+                                        <span class="font-semibold text-slate-900 text-right max-w-xs">${car.specs.transmission}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-gray-100 text-xs">
+                                        <span class="font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="activity" class="w-3.5 h-3.5"></i> Drivetrain Allocation</span>
+                                        <span class="font-semibold text-slate-900 text-right">${car.specs.drivetrain}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-gray-100 text-xs">
+                                        <span class="font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="fuel" class="w-3.5 h-3.5"></i> Energy Source Array</span>
+                                        <span class="font-semibold text-slate-900 text-right max-w-xs">${car.specs.fuel}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-gray-100 text-xs">
+                                        <span class="font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="milestone" class="w-3.5 h-3.5"></i> Verification Mileage</span>
+                                        <span class="font-semibold text-slate-900 text-right">${car.specs.mileage}</span>
+                                    </div>
+                                    <div class="flex justify-between items-center py-2 border-b border-gray-100 text-xs">
+                                        <span class="font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5"><i data-lucide="gauge" class="w-3.5 h-3.5"></i> Acceleration Metric</span>
+                                        <span class="font-semibold text-slate-900 text-right">${car.specs.acceleration}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 space-y-3">
+                                <button onclick="alert('Configuration allocation locked successfully. A local representative is preparing custom transaction registry parameters.')" class="w-full text-center bg-slate-950 text-white font-bold text-xs uppercase tracking-widest py-4 rounded-xl hover:bg-slate-800 transition shadow-md">Initiate Custom Acquisition Inquiry</button>
+                                <button onclick="alert('Specification file matrix transferred to active local system printer configurations.')" class="w-full text-center border border-gray-200 text-slate-600 font-bold text-xs uppercase tracking-widest py-3 rounded-xl hover:bg-gray-50 transition flex items-center justify-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i> Export Calibration Data Sheet</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Logic Management: System Array Card Listing Filter Processors
+        function renderShowroomFleet(filteredCollection) {
+            const containerNode = document.getElementById('cars-grid');
+            containerNode.innerHTML = ''; // Wipe node clean for structural rebuild
+            
+            filteredCollection.forEach(carItem => {
+                containerNode.innerHTML += generateCarCardMarkup(carItem);
+            });
+
+            // Update counter tracking metrics visual node
+            document.getElementById('fleet-indicator').innerText = `Displaying ${filteredCollection.length} Verified Fleet Assets`;
+            
+            // Re-instantiate dynamic vector icon nodes
+            lucide.createIcons();
+        }
+
+        function filterCategory(targetCategory) {
+            // Update filter chip UI active element assignments
+            const searchButtons = document.querySelectorAll('.cat-btn');
+            searchButtons.forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'border-transparent');
+                btn.classList.add('bg-white', 'text-slate-600', 'border-gray-200', 'hover:border-gray-400');
+            });
+
+            const activeBtn = document.getElementById(`btn-cat-${targetCategory}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'text-slate-600', 'border-gray-200', 'hover:border-gray-400');
+                activeBtn.classList.add('bg-slate-900', 'text-white', 'border-transparent');
+            }
+
+            // Perform analytical computational filter sorting operation logic
+            if (targetCategory === 'all') {
+                renderShowroomFleet(CAR_FLEET_DATA);
+            } else {
+                const targetDataset = CAR_FLEET_DATA.filter(car => car.category === targetCategory);
+                renderShowroomFleet(targetDataset);
+            }
+        }
+
+        // Mini Utility Function: Bookmark inquiry interaction tracker loop toggle
+        let savedItemsCounter = 0;
+        function toggleSaveInquiry(buttonElement) {
+            const iconNode = buttonElement.querySelector('i');
+            if (buttonElement.classList.contains('active-saved')) {
+                buttonElement.classList.remove('active-saved', 'bg-slate-950', 'text-white', 'border-transparent');
+                buttonElement.classList.add('text-slate-400', 'border-gray-200');
+                savedItemsCounter--;
+            } else {
+                buttonElement.classList.add('active-saved', 'bg-slate-950', 'text-white', 'border-transparent');
+                buttonElement.classList.remove('text-slate-400', 'border-gray-200');
+                savedItemsCounter++;
+            }
+            document.getElementById('saved-count').innerText = savedItemsCounter;
+        }
+
+        // Global System Initialization Point Loop Logic Core
+        window.addEventListener('DOMContentLoaded', () => {
+            renderShowroomFleet(CAR_FLEET_DATA);
+        });
     </script>
 </body>
 </html>
